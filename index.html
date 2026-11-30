@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Oliv, Taste the Calm | Café in Nashik</title>
+    <meta name="description" content="Oliv is a pure-veg café off College Road, Nashik, with softly lit rooms, a private mini theatre and halls for birthdays and surprises." />
+    <meta name="theme-color" content="#03392e" />
+    <!-- Concept build. Remove this line if Oliv adopts the site. -->
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Oliv, Taste the Calm" />
+    <meta property="og:description" content="A pure-veg café in Nashik with a lit corner for everyone." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/img/lounge.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#rooms">Skip to the rooms</a>
+
+    <div class="loader" aria-hidden="true">
+      <svg viewBox="0 0 200 340" class="loader__arch">
+        <rect x="6" y="6" width="188" height="328" rx="94" pathLength="1" />
+      </svg>
+      <img class="loader__mark" src="/img/oliv-logo.svg" alt="" width="658" height="1127" />
+    </div>
+
+    <header class="bar">
+      <a class="bar__logo" href="#top" aria-label="Oliv, back to top">OLIV</a>
+      <nav class="bar__nav" id="site-nav" aria-label="Main">
+        <a href="#rooms">Rooms</a>
+        <a href="#plates">Food</a>
+        <a href="#menu">Menu</a>
+        <a href="#theatre">Theatre</a>
+        <a href="#celebrate">Celebrate</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="bar__cta" href="#reserve">Reserve</a>
+      <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr">Open navigation</span><i></i><i></i>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero__stage">
+          <canvas class="hero__canvas" id="pod-canvas" role="img" aria-label="A 3D model of Oliv's round wooden seating pod with an Oliv coffee cup floating inside. Drag to spin the cup."></canvas>
+          <div class="hero__copy">
+            <h1 class="hero__title">
+              <span class="line"><span>Taste</span></span>
+              <span class="line"><span>the calm</span></span>
+            </h1>
+            <p class="hero__lede">A pure-veg café off College Road, Nashik, where every room has its own light.</p>
+            <div class="hero__actions">
+              <a class="btn btn--gold" href="#reserve">Reserve a spot</a>
+              <a class="btn btn--line" href="#menu">See the menu</a>
+            </div>
+          </div>
+          <div class="hero__facts">
+            <p class="status" data-status><span class="status__dot"></span><span data-status-text>Open daily from 10 AM</span></p>
+            <p>4.9 on Google, from 1,061 reviews</p>
+          </div>
+          <div class="hero__wash" aria-hidden="true"></div>
+          <p class="hero__place" aria-hidden="true"><span>This must be</span><span>the place</span></p>
+        </div>
+      </section>
+
+      <section class="intro" aria-label="About Oliv">
+        <p class="intro__text" data-words>
+          Behind HDFC Bank there is a house where the lights are low and the music is soft. Come in for a ₹40 masala chai or a tandoori paneer pizza. Pick the corner that suits your mood, and stay as long as it takes to slow down.
+        </p>
+        <ul class="intro__facts">
+          <li><strong>Pure veg</strong><span>with Jain options. Just ask.</span></li>
+          <li><strong><span data-menu-count>147</span> things</strong><span>to eat and drink.</span></li>
+          <li><strong>₹25 to ₹399</strong><span>from a cup of tea to the Chinese sizzler.</span></li>
+        </ul>
+      </section>
+
+      <section class="rooms" id="rooms" aria-label="The rooms at Oliv">
+        <div class="rooms__stage">
+          <div class="rooms__spill" aria-hidden="true"></div>
+          <div class="rooms__scene">
+            <div class="rooms__tilt">
+              <div class="rooms__halo" aria-hidden="true"></div>
+              <div class="rooms__frame"></div>
+            </div>
+          </div>
+          <div class="rooms__copy">
+            <h2 class="rooms__heading">Choose your light</h2>
+            <div class="rooms__texts"></div>
+            <div class="rooms__nav" role="group" aria-label="Choose a room"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plates" id="plates" aria-label="From the kitchen">
+        <div class="plates__stage">
+          <div class="plates__names"></div>
+          <canvas class="plates__canvas" id="plates-canvas" aria-hidden="true"></canvas>
+          <div class="plates__notes"></div>
+        </div>
+      </section>
+
+      <section class="bar-mix" id="mocktails">
+        <div class="bar-mix__copy">
+          <h2>What colour is your day?</h2>
+          <p>Nine mocktails, all under ₹100. Pick one and watch it pour. Stir it with your finger or mouse.</p>
+          <div class="bar-mix__list" role="group" aria-label="Mocktails"></div>
+        </div>
+        <div class="bar-mix__glass">
+          <canvas id="glass-canvas" aria-hidden="true"></canvas>
+          <p class="bar-mix__label" aria-live="polite"><span data-mix-name></span> <span data-mix-price></span></p>
+        </div>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="menu__head">
+          <h2>The whole menu</h2>
+          <div class="menu__tools">
+            <label class="field">
+              <span>Find a dish</span>
+              <input id="menu-search" type="search" placeholder="Try paneer" autocomplete="off" />
+            </label>
+            <label class="field field--range">
+              <span>Spend up to <output id="menu-budget-out" for="menu-budget">any price</output></span>
+              <input id="menu-budget" type="range" min="25" max="400" step="5" value="400" />
+            </label>
+          </div>
+        </div>
+        <div class="book">
+          <div class="book__left">
+            <div class="book__cats" role="group" aria-label="Menu sections"></div>
+          </div>
+          <div class="book__right">
+            <div class="book__brand" aria-hidden="true"><b>OLIV</b><span>Taste the calm</span></div>
+            <div class="book__page" id="menu-page" role="region" aria-live="polite" aria-label="Dishes" tabindex="0" data-lenis-prevent></div>
+          </div>
+        </div>
+        <p class="menu__note">Prices in rupees, from Oliv’s printed menu. Please check with the café before you order.</p>
+      </section>
+
+      <section class="theatre" id="theatre">
+        <div class="theatre__beam" aria-hidden="true"></div>
+        <svg class="neon" viewBox="0 0 640 330" role="img" aria-label="Oliv, in neon handwriting">
+          <g class="neon__tube">
+            <path d="M176 92 C150 60 96 84 72 146 C46 214 58 286 104 288 C158 290 208 214 212 146 C215 88 178 48 132 58 C104 64 84 84 74 104" />
+            <path d="M236 270 C262 226 316 122 304 84 C294 58 262 126 250 190 C242 238 246 274 264 272 C282 270 300 240 312 206" />
+            <path d="M318 188 C308 222 300 266 316 270 C336 274 356 232 368 190" />
+            <path d="M334 144 L335 145" />
+            <path d="M368 190 C364 222 362 266 378 272 C412 262 440 130 520 76 C546 58 570 50 592 48" />
+            <path d="M612 46 L613 46" />
+          </g>
+        </svg>
+        <div class="theatre__grid">
+          <figure class="theatre__screen">
+            <img src="/img/theatre.webp" alt="Oliv's private mini theatre with a two-seat sofa, dark walls and a neon Oliv sign" width="1174" height="882" loading="lazy" />
+          </figure>
+          <div class="theatre__copy">
+            <h2>A whole theatre, just for you</h2>
+            <p>Book the private mini theatre for a date, a family film night or a birthday surprise. Sink into the sofa, order from the café and press play.</p>
+            <div class="theatre__actions">
+              <button class="switch" type="button" id="dimmer" aria-pressed="false">
+                <span class="switch__track"><span class="switch__knob"></span></span>
+                <span>Dim the lights</span>
+              </button>
+              <a class="btn btn--line" href="#reserve" data-book="the mini theatre">Book the theatre</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="celebrate" id="celebrate">
+        <canvas class="celebrate__canvas" id="balloon-canvas" aria-hidden="true"></canvas>
+        <div class="celebrate__head">
+          <h2>Make a wish</h2>
+          <p>Two decorated halls for birthdays, anniversaries and surprises. Tell Oliv what you’re celebrating, then just turn up. And go on, pop a balloon.</p>
+        </div>
+        <div class="halls">
+          <article class="hall hall--sequin">
+            <div class="hall__img"><img src="/img/hall-sequin.webp" alt="Celebration hall with a gold sequin wall, neon Happy Birthday sign and balloons under violet light" width="1350" height="1800" loading="lazy" /></div>
+            <h3>Celebration Hall</h3>
+            <p>A shimmering sequin wall, a neon sign and balloons across the floor.</p>
+            <a class="btn btn--line" href="#reserve" data-book="the Celebration Hall">Book this hall</a>
+          </article>
+          <article class="hall hall--tent">
+            <div class="hall__img"><img src="/img/hall-tent.webp" alt="Dreamy Surprise Hall with a canopy of leaves, a tent and gold and white balloons" width="1350" height="1800" loading="lazy" /></div>
+            <h3>Dreamy Surprise Hall</h3>
+            <p>A little tent beneath a canopy of leaves, made for big surprises.</p>
+            <a class="btn btn--line" href="#reserve" data-book="the Dreamy Surprise Hall">Book this hall</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="praise" aria-label="What guests say">
+        <div class="praise__score">
+          <p class="praise__num" data-score>4.9</p>
+          <p>out of 5 on Google,<br />from 1,061 reviews</p>
+        </div>
+        <div class="praise__body">
+          <h2>What people talk about</h2>
+          <ul>
+            <li>Tandoori paneer pizza</li>
+            <li>The pasta</li>
+            <li>Polite, quick service</li>
+            <li>Decorated halls</li>
+            <li>Private theatre</li>
+            <li>Calm, cosy rooms</li>
+          </ul>
+          <p class="praise__src">Summarised from Oliv’s Google reviews, November 2026.</p>
+        </div>
+      </section>
+
+      <section class="reserve" id="reserve">
+        <form class="ask" id="reserve-form">
+          <h2 class="sr">Reserve on WhatsApp</h2>
+          <p class="ask__line">
+            Hi Oliv, I’d like
+            <label><span class="sr">What to book</span>
+              <select id="r-what" name="what">
+                <option>a table</option>
+                <option>the mini theatre</option>
+                <option>the Celebration Hall</option>
+                <option>the Dreamy Surprise Hall</option>
+              </select>
+            </label>
+            for
+            <label><span class="sr">Number of people</span>
+              <input id="r-people" name="people" type="number" min="1" max="60" value="2" inputmode="numeric" required />
+            </label>
+            people on
+            <label><span class="sr">Date</span><input id="r-date" name="date" type="date" required /></label>
+            at
+            <label><span class="sr">Time</span><input id="r-time" name="time" type="time" value="19:00" required /></label>
+          </p>
+          <div class="ask__send">
+            <button class="btn btn--gold" type="submit">Continue on WhatsApp</button>
+            <p id="reserve-msg" role="status">WhatsApp opens with your message ready. You press send, and Oliv replies to confirm.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="visit__photo"><img src="/img/lounge.webp" alt="The lounge at Oliv, with its illuminated sign, the glowing arch, sofas and woven pendant lamps" width="1010" height="1600" loading="lazy" /></div>
+        <div class="visit__info">
+          <h2>Come on in</h2>
+          <address>
+            House 1, Sayali Society, Thatte Nagar<br />
+            Off College Road, behind HDFC Bank<br />
+            Nashik 422005
+          </address>
+          <p class="visit__links">
+            <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&query=Oliv+Taste+the+Calm+Thatte+Nagar+Nashik" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn--inkline" href="tel:+918275582899">Call 82755 82899</a>
+          </p>
+          <table class="hours">
+            <caption>Opening hours</caption>
+            <tbody data-hours></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot__word" aria-hidden="true"><span>O</span><span>L</span><span>I</span><span>V</span></p>
+      <div class="foot__row">
+        <p>Taste the calm</p>
+        <p><a href="https://www.instagram.com/oliv_nashik/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.zomato.com/nashik/oliv-taste-the-calm-2-college-road" target="_blank" rel="noopener">Zomato</a> <a href="https://wa.me/918275582899" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p class="foot__note">Concept website designed for Oliv. Not yet the official site.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
